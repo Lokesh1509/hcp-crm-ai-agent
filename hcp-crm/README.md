@@ -3,24 +3,21 @@
 An AI-first CRM module for pharma field reps to log interactions with Healthcare Professionals (HCPs) using either a **structured form** or a **conversational chat** powered by a **LangGraph** agent using **Groq (gemma2-9b-it)**.
 
 ## Architecture
-
-```
 ┌──────────────────────┐     REST / JSON      ┌──────────────────────────┐
 │  React + Redux UI    │ ───────────────────▶ │  FastAPI Backend         │
 │  (Form + Chat)       │                      │  ├─ LangGraph Agent      │
 │  Inter font          │ ◀─────────────────── │  ├─ 5 Tools              │
 └──────────────────────┘                      │  └─ SQLAlchemy → Postgres│
-                                              └─────────────┬────────────┘
-                                                            │
-                                                     ┌──────▼──────┐
-                                                     │  Postgres   │
-                                                     └─────────────┘
-                                                            │
-                                                     ┌──────▼──────┐
-                                                     │ Groq LLM    │
-                                                     │ gemma2-9b-it│
-                                                     └─────────────┘
-```
+└─────────────┬────────────┘
+│
+┌──────▼──────┐
+│  Postgres   │
+└─────────────┘
+│
+┌──────▼──────┐
+│ Groq LLM    │
+│ gemma2-9b-it│
+└─────────────┘
 
 ## Tech Stack
 
@@ -77,21 +74,18 @@ App: http://localhost:5173
 ```bash
 docker run --name hcp-pg -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=hcp_crm -p 5432:5432 -d postgres:15
 ```
-
-`DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/hcp_crm`
+DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/hcp_crm
 
 ## Demo Flow (for video)
 
 1. Open app → HCP list loads (`search_hcp`).
-2. Select an HCP → Log Interaction screen with **Form** tab and **Chat** tab.
+2. Select an HCP → Log Interaction screen with Form tab and Chat tab.
 3. Form tab: fill fields → submit → agent runs `log_interaction`.
 4. Chat tab: "I met Dr. Sharma today, discussed CardioX, positive response, follow up next Tuesday." → agent chains `log_interaction` + `schedule_follow_up`.
 5. "Show me the last 5 interactions with Dr. Sharma" → `summarize_hcp_history`.
 6. "Edit interaction #3, mark sentiment as neutral" → `edit_interaction`.
 
 ## Project Structure
-
-```
 hcp-crm/
 ├── backend/
 │   ├── app/
@@ -111,19 +105,19 @@ hcp-crm/
 │   ├── requirements.txt
 │   └── .env.example
 └── frontend/
-    ├── src/
-    │   ├── App.jsx
-    │   ├── main.jsx
-    │   ├── store/                  # Redux Toolkit slices
-    │   ├── features/
-    │   │   ├── hcp/HcpList.jsx
-    │   │   ├── log/LogFormTab.jsx
-    │   │   └── log/LogChatTab.jsx
-    │   ├── api/client.js
-    │   └── styles/index.css        # Inter font
-    ├── package.json
-    └── vite.config.js
-```
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── store/                  # Redux Toolkit slices
+│   ├── features/
+│   │   ├── hcp/HcpList.jsx
+│   │   ├── log/LogFormTab.jsx
+│   │   └── log/LogChatTab.jsx
+│   ├── api/client.js
+│   └── styles/index.css        # Inter font
+├── package.json
+└── vite.config.js
 
 ## License
+
 MIT — free to use for your assignment submission.
